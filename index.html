@@ -1,14 +1,48 @@
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Vite + React + TS</title>
-	</head>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<meta name="color-scheme" content="dark">
+<title>Cloud Shop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/app.css?v=1">
+<!-- Официальная библиотека Telegram Mini Apps -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script type="module" src="/js/app.js?v=1"></script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="bar">
+      <div class="lcl">
+        <button type="button" class="cat-btn" data-act="odrawer" aria-haspopup="dialog" aria-label="Открыть каталог"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lbl">Каталог</span></button>
+        <a class="ib" id="hsearch" href="#/search" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
+      </div>
+      <a class="logo" href="#/">Cloud Shop</a>
+      <div class="acts"><a class="ib hfav" href="#/fav" aria-label="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="bdg" id="fc" hidden></span></a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <p style="margin:0">Cloud Shop · информационный каталог. Сайт предназначен для посетителей старше 18 лет.</p>
+    <p style="margin:12px 0 0"><label>Эффекты интерфейса: <select id="fxsel" class="f" style="width:auto;min-height:36px;display:inline-block;font-size:14px"><option value="auto">Авто</option><option value="off">Полные</option><option value="on">Облегчённые</option></select></label></p>
+    <p style="margin:12px 0 0"><a id="adminlink" class="lnk" href="/admin/" hidden>Панель администратора</a></p>
+  </footer>
+</div>
 
-	<body>
-		<div id="root"></div>
-		<script type="module" src="/src/react-app/main.tsx"></script>
-	</body>
+<nav id="bnav" aria-label="Основная навигация">
+  <div class="bg"></div><div class="bub" id="bub" aria-hidden="true"></div>
+  <div class="items" id="bitems">
+    <button type="button" data-tab="0" aria-label="Главная"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Главная</span></button>
+    <button type="button" data-tab="1" aria-label="Каталог"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Каталог</span></button>
+    <button type="button" data-tab="2" aria-label="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Избранное</span><span class="bdg" id="bf" hidden></span></button>
+    <button type="button" data-tab="3" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Корзина</span><span class="bdg" id="bc" hidden></span></button>
+  </div>
+</nav>
+<div id="overlays"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="screen"><div><h1>Cloud Shop</h1><p>Для работы приложения нужен JavaScript.</p></div></div></noscript>
+</body>
 </html>

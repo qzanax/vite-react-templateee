@@ -1,0 +1,38 @@
+/* Административная панель: наследует фирменные стили магазина */
+body.adm #app { padding-bottom: calc(32px + var(--sa-b)); }
+body.adm #main { min-height: 0; max-width: 980px; }
+.atabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: none; }
+.atabs button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--bd); border-radius: 22px; background: var(--surf); font-weight: 600; }
+.atabs button[aria-selected=true] { background: var(--grad); border-color: transparent; }
+.panel { border: 1px solid var(--bd); background: var(--surf); border-radius: var(--r); padding: 16px; margin: 12px 0; }
+.panel h2 { font-size: 18px; margin-bottom: 10px; }
+.alist { list-style: none; margin: 0; padding: 0; }
+.alist li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--bd); }
+.alist li:last-child { border-bottom: 0; }
+.alist .grow { flex: 1; min-width: 0; }
+.alist .grow b { display: block; overflow-wrap: anywhere; }
+.alist .grow small { color: var(--mu); }
+.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--bd); color: var(--mu); }
+.pill.on { border-color: var(--b2); color: var(--b2); }
+.pill.off { border-color: var(--err); color: var(--err); }
+.fld { display: grid; gap: 4px; margin: 10px 0; }
+.fld > span { font-size: 13px; color: var(--mu); }
+.fld .err { margin: 0; }
+.two { display: grid; gap: 10px; }
+@media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+.vrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border: 1px solid var(--bd); border-radius: var(--r); margin: 8px 0; background: var(--bg); }
+.vrow .wide { grid-column: 1 / -1; }
+.imgs { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; padding: 0; list-style: none; }
+.imgs li { width: 132px; }
+.imgs .ph { aspect-ratio: 1; }
+.imgs .btns { display: flex; gap: 4px; margin-top: 6px; }
+.imgs .btns .ib { width: 40px; height: 40px; border: 1px solid var(--bd); }
+.imgs small { display: block; color: var(--mu); font-size: 11px; margin-top: 4px; overflow-wrap: anywhere; }
+.row2 { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chk { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.chk input { width: 20px; height: 20px; accent-color: var(--v2); }
+.audit { font-size: 13px; }
+.audit li { display: block; }
+.audit code { color: var(--b2); font-size: 12px; overflow-wrap: anywhere; }
+.flash { position: sticky; top: 8px; z-index: 20; padding: 10px 14px; border-radius: var(--r); background: var(--surf2); border: 1px solid var(--b2); margin: 8px 0; }
+.flash.bad { border-color: var(--err); }
